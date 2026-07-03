@@ -52,22 +52,22 @@ Aplikasi ini dibuat untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah 
 Proyek ini menggunakan struktur OOP bersih yang memisahkan logika bisnis dengan visual GUI.
 
 ### **Pola Logika (Logical Core)**
-- [Main.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Main.java): Titik masuk (*entry point*) aplikasi Swing.
-- [Kasir.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Kasir.java): Pengelola state data barang, daftar transaksi, dan logic kasir utama.
-- [Barang.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Barang.java): Model data barang (enkapsulasi kode, nama, harga, stok).
-- [Transaksi.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Transaksi.java): Model kalkulasi transaksi (total, diskon, PPN, bayar, kembalian).
-- [ItemTransaksi.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/ItemTransaksi.java): Representasi baris item yang dibeli beserta subtotalnya.
-- [Util.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Util.java): Format mata uang rupiah, waktu, dan penanggalan.
+- [Main.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/Main.java): Titik masuk (*entry point*) aplikasi Swing.
+- [Kasir.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/Kasir.java): Pengelola state data barang, daftar transaksi, dan logic kasir utama.
+- [Barang.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/Barang.java): Model data barang (enkapsulasi kode, nama, harga, stok).
+- [Transaksi.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/Transaksi.java): Model kalkulasi transaksi (total, diskon, PPN, bayar, kembalian).
+- [ItemTransaksi.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/ItemTransaksi.java): Representasi baris item yang dibeli beserta subtotalnya.
+- [Util.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/Util.java): Format mata uang rupiah, waktu, dan penanggalan.
 
 ### **Pola GUI (`com.m1zaru.kasir_toko_komputer.gui`)**
-- [MainFrame.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/MainFrame.java): Frame utama penampung CardLayout.
-- [AppTheme.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/AppTheme.java): Konfigurasi tema warna, font custom, dan utilitas style komponen.
-- [LoginPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/LoginPanel.java): Panel form masuk kasir.
-- [MenuPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/MenuPanel.java): Dashboard menu navigasi utama.
-- [BarangPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/BarangPanel.java): Halaman kelola data dan stok barang.
-- [TransaksiPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/TransaksiPanel.java): Halaman kasir input transaksi & pembayaran.
-- [StrukPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/StrukPanel.java): Nota digital transaksi yang sukses.
-- [LaporanPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/LaporanPanel.java): Halaman tinjauan riwayat & statistik keuangan.
+- [MainFrame.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/MainFrame.java): Frame utama penampung CardLayout.
+- [AppTheme.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/AppTheme.java): Konfigurasi tema warna, font custom, dan utilitas style komponen.
+- [LoginPanel.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/LoginPanel.java): Panel form masuk kasir.
+- [MenuPanel.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/MenuPanel.java): Dashboard menu navigasi utama.
+- [BarangPanel.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/BarangPanel.java): Halaman kelola data dan stok barang.
+- [TransaksiPanel.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/TransaksiPanel.java): Halaman kasir input transaksi & pembayaran.
+- [StrukPanel.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/StrukPanel.java): Nota digital transaksi yang sukses.
+- [LaporanPanel.java](https://github.com/NaraMizaru/kasir-toko-komputer/blob/main/src/main/java/com/m1zaru/kasir_toko_komputer/gui/LaporanPanel.java): Halaman tinjauan riwayat & statistik keuangan.
 
 ---
 
