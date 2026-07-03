@@ -15,6 +15,22 @@ Aplikasi ini dibuat untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah 
 
 ---
 
+# Tujuan Pembuatan
+
+Project ini menerapkan seluruh materi dasar pemrograman Java serta konsep OOP yang telah dipelajari selama perkuliahan:
+
+- Variabel
+- Operator
+- Percabangan (If / If Else / Else If / Switch Case)
+- Perulangan (For / While / Do While)
+- Array
+- Method / Fungsi
+- Class & Object
+- Encapsulation (Pencegahan akses langsung atribut)
+- Inheritance (Pewarisan komponen GUI Swing)
+
+---
+
 # Fitur Utama Aplikasi
 
 - **Sistem Login Kasir**: Keamanan dasar kasir menggunakan username (`admin`) & password (`kasir123`) dengan batas maksimal 3 kali percobaan dan efek animasi getar (*shake animation*) jika gagal login.
@@ -81,14 +97,19 @@ Proyek ini dikonfigurasi menggunakan Gradle. Jalankan perintah berikut pada term
 
 ---
 
-# Penggunaan Materi PBO
+# Penggunaan Materi Java & PBO
 
-| Materi PBO | Implementasi dalam Program |
-| :--- | :--- |
-| **Swing Components** | JFrame, JPanel, JButton, JTable, JTextField, JPasswordField, JScrollPane, JSeparator |
-| **Layout Manager** | CardLayout, GridBagLayout, BorderLayout, GridLayout, FlowLayout |
-| **Event Listener** | MouseAdapter, KeyAdapter (Enter/Escape key binding), ActionListener |
-| **Encapsulation** | Getter/Setter privat pada class `Barang`, `Transaksi`, dan `ItemTransaksi` |
-| **Inheritance** | Panel-panel halaman meng-extend `JPanel`, `MainFrame` meng-extend `JFrame` |
-| **Array** | Penyimpanan dinamis untuk daftar barang & transaksi kasir |
-| **OOP Concept** | Logika bisnis yang bersih terpisah dari rendering view Swing |
+| Kategori | Materi | Implementasi dalam Program |
+| :--- | :--- | :--- |
+| **Java Dasar** | **Variabel** | Digunakan di seluruh program untuk menyimpan data sementara. |
+| | **Operator** | Digunakan pada kalkulasi harga, diskon, PPN, dan pengurangan stok. |
+| | **If / If Else / Else If** | Validasi username/password, validasi input harga/stok, pengecekan diskon, dan penentuan status stok. |
+| | **Switch Case** | Digunakan untuk mengarahkan rute halaman menu pada `MainFrame` (navigasi CardLayout). |
+| | **For / While / Do While** | Digunakan untuk melakukan perulangan pencarian barang, iterasi item dalam transaksi, pencetakan laporan, dan simulasi penambahan data awal. |
+| | **Array** | Menyimpan daftar objek `Barang` (`Barang[]`) dan riwayat `Transaksi` (`Transaksi[]`) di memori. |
+| **OOP Concept** | **Class & Object** | Pemisahan entitas menjadi objek nyata (`Barang`, `Transaksi`, `ItemTransaksi`, `Kasir`). |
+| | **Encapsulation** | Semua atribut bermodifier `private` dan diakses menggunakan Getter/Setter (pada class `Barang`, `Transaksi`, `ItemTransaksi`). |
+| | **Inheritance** | Panel-panel halaman mewarisi sifat dari `JPanel`, dan `MainFrame` mewarisi sifat dari `JFrame`. |
+| **GUI & Swing** | **Swing Components** | JFrame, JPanel, JButton, JTable, JTextField, JPasswordField, JScrollPane, JSeparator, JComboBox |
+| | **Layout Manager** | CardLayout, GridBagLayout, BorderLayout, GridLayout, FlowLayout |
+| | **Event Listener** | MouseAdapter (untuk hover effect kartu), KeyAdapter (Enter/Escape key binding), dan ActionListener pada tombol |
