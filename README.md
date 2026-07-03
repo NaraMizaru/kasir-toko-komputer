@@ -1,290 +1,94 @@
-# 📌 Project Specification
+# 📌 Project Specification: Sistem Kasir Toko Komputer (Java Swing GUI)
 
 ## Nama Project
-
 Sistem Kasir Toko Komputer
 
 ---
 
 # Tentang Aplikasi
 
-Aplikasi ini merupakan aplikasi kasir sederhana yang dibuat menggunakan Java NetBeans (Java SE) tanpa database.
+Aplikasi ini merupakan sistem kasir toko komputer yang dikembangkan menggunakan **Java Swing GUI**. Aplikasi ini dirancang dengan antarmuka pengguna (UI) modern berbasis *Dark Mode* dan menggunakan ikon vektor dari pustaka **Ikonli (FontAwesome 5)**.
 
-Seluruh data disimpan menggunakan Array sesuai materi perkuliahan.
+Seluruh penyimpanan data transaksi dan barang menggunakan Array di memori (tanpa database) sesuai dengan materi perkuliahan Pemrograman Berorientasi Objek (PBO).
 
-Tujuan aplikasi adalah membantu proses transaksi penjualan barang pada toko komputer.
-
-Project ini dibuat untuk memenuhi Ujian Akhir Semester mata kuliah Pemrograman Java.
+Aplikasi ini dibuat untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah Pemrograman Java / PBO.
 
 ---
 
-# Tujuan Pembuatan
+# Fitur Utama Aplikasi
 
-Project ini harus menerapkan seluruh materi yang telah dipelajari selama perkuliahan, yaitu:
-
-- Variabel
-- Scanner
-- Operator
-- If
-- If Else
-- Else If
-- Switch Case
-- For
-- While
-- Do While
-- Array
-- Method
-- Class
-- Object
-- Encapsulation
-
-Apabila memungkinkan, struktur project dibuat agar nantinya mudah dikembangkan menjadi GUI Swing.
+- **Sistem Login Kasir**: Keamanan dasar kasir menggunakan username (`admin`) & password (`kasir123`) dengan batas maksimal 3 kali percobaan dan efek animasi getar (*shake animation*) jika gagal login.
+- **Data Barang (CRUD/Manajemen Barang)**:
+  - Melihat daftar barang menggunakan `JTable`.
+  - Menambahkan barang baru lengkap dengan validasi input.
+  - Pencarian barang berdasarkan nama atau kode barang secara real-time.
+  - Indikator status stok otomatis (*Tersedia*, *Sedikit*, *Habis*).
+- **Proses Transaksi Penjualan**:
+  - Keranjang belanja interaktif berbasis tabel.
+  - Otomasi perhitungan subtotal, diskon (10% untuk transaksi di atas Rp500.000), dan PPN 11%.
+  - Sistem pembayaran instan beserta validasi uang kembalian.
+- **Struk Pembayaran Digital**:
+  - Tampilan nota belanja berdesain rapi dan modern layaknya struk fisik toko komputer.
+- **Laporan Transaksi**:
+  - Riwayat seluruh transaksi yang dilakukan selama aplikasi berjalan.
+  - Detail item yang dibeli ketika salah satu riwayat transaksi diklik.
+  - Ringkasan statistik di bagian bawah (Total Transaksi, Total Item Terjual, Total Diskon Diberikan, dan Total Pendapatan).
 
 ---
 
-# Konsep Program
+# Desain & Teknologi UI
 
-Program menggunakan konsep menu interaktif.
-
-Saat aplikasi dijalankan, user akan login terlebih dahulu.
-
-Setelah berhasil login akan masuk ke Menu Utama.
-
-Seluruh menu dipilih menggunakan Switch Case.
-
-Setiap fitur dipisahkan menjadi Method agar kode lebih rapi.
-
-Logika bisnis dipisahkan ke beberapa Class sesuai konsep OOP.
+- **Arsitektur GUI**: Menggunakan satu `JFrame` utama (`MainFrame`) dengan `CardLayout` untuk navigasi antar panel halaman tanpa membuka jendela baru.
+- **Palet Warna (Dark Mode)**:
+  - Latar Belakang Utama: `#0D1B2A` (Navy Tua)
+  - Card/Panel: `#16213E`
+  - Aksen Warna Utama: `#6C63FF` (Indigo/Ungu) & `#0F9B8A` (Teal)
+- **Library Ikon**: Menggunakan **Ikonli FontAwesome 5** untuk menggantikan seluruh emoji teks dengan ikon vektor modern.
 
 ---
 
-# Struktur Class
+# Struktur Class & Package
 
-Main.java
+Proyek ini menggunakan struktur OOP bersih yang memisahkan logika bisnis dengan visual GUI.
 
-Berfungsi menjalankan program.
+### **Pola Logika (Logical Core)**
+- [Main.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Main.java): Titik masuk (*entry point*) aplikasi Swing.
+- [Kasir.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Kasir.java): Pengelola state data barang, daftar transaksi, dan logic kasir utama.
+- [Barang.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Barang.java): Model data barang (enkapsulasi kode, nama, harga, stok).
+- [Transaksi.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Transaksi.java): Model kalkulasi transaksi (total, diskon, PPN, bayar, kembalian).
+- [ItemTransaksi.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/ItemTransaksi.java): Representasi baris item yang dibeli beserta subtotalnya.
+- [Util.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/Util.java): Format mata uang rupiah, waktu, dan penanggalan.
 
-Mengatur menu utama.
-
-Mengatur alur aplikasi.
-
----
-
-Barang.java
-
-Menyimpan informasi barang.
-
-Attribute:
-
-- kode
-- nama
-- harga
-- stok
-
-Gunakan Encapsulation.
-
-Semua attribute private.
-
-Gunakan Getter Setter.
+### **Pola GUI (`com.m1zaru.kasir_toko_komputer.gui`)**
+- [MainFrame.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/MainFrame.java): Frame utama penampung CardLayout.
+- [AppTheme.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/AppTheme.java): Konfigurasi tema warna, font custom, dan utilitas style komponen.
+- [LoginPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/LoginPanel.java): Panel form masuk kasir.
+- [MenuPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/MenuPanel.java): Dashboard menu navigasi utama.
+- [BarangPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/BarangPanel.java): Halaman kelola data dan stok barang.
+- [TransaksiPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/TransaksiPanel.java): Halaman kasir input transaksi & pembayaran.
+- [StrukPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/StrukPanel.java): Nota digital transaksi yang sukses.
+- [LaporanPanel.java](file:///Users/m1zaru/IdeaProjects/kasir-toko-komputer/src/main/java/com/m1zaru/kasir_toko_komputer/gui/LaporanPanel.java): Halaman tinjauan riwayat & statistik keuangan.
 
 ---
 
-Transaksi.java
+# Cara Menjalankan Project
 
-Mengelola proses transaksi.
+Proyek ini dikonfigurasi menggunakan Gradle. Jalankan perintah berikut pada terminal di direktori utama proyek:
 
-Menghitung:
-
-- subtotal
-- diskon
-- pajak
-- total
-- uang kembali
+```bash
+./gradlew run
+```
 
 ---
 
-Kasir.java
-
-Mengatur proses login.
-
-Menampilkan menu.
-
-Menghubungkan seluruh class.
-
----
-
-Laporan.java
-
-Menampilkan laporan transaksi.
-
-Menggunakan perulangan.
-
----
-
-# Flow Program
-
-Login
-
-↓
-
-Menu Utama
-
-↓
-
-Tambah Barang
-
-↓
-
-Lihat Barang
-
-↓
-
-Cari Barang
-
-↓
-
-Transaksi
-
-↓
-
-Cetak Struk
-
-↓
-
-Laporan
-
-↓
-
-Logout
-
-↓
-
-Keluar
-
----
-
-# Detail Fitur
-
-## Login
-
-User memasukkan username dan password.
-
-Gunakan If Else.
-
-Jika salah maka tampilkan pesan gagal.
-
-Jika benar masuk Menu.
-
----
-
-## Tambah Barang
-
-Input:
-
-- Kode
-- Nama
-- Harga
-- Stok
-
-Data disimpan ke Array.
-
----
-
-## Lihat Barang
-
-Menampilkan seluruh data menggunakan For.
-
----
-
-## Cari Barang
-
-Input kode.
-
-Cari menggunakan perulangan.
-
-Jika ditemukan tampilkan detail.
-
-Jika tidak ditemukan tampilkan pesan.
-
----
-
-## Transaksi
-
-Input:
-
-Kode Barang
-
-Jumlah
-
-Program melakukan:
-
-- mencari barang
-- mengecek stok
-- menghitung subtotal
-- menghitung diskon
-- menghitung pajak
-- menghitung total
-- mengurangi stok
-
----
-
-## Diskon
-
-Jika Total >= 500000
-
-Diskon 10%
-
-Jika tidak
-
-Tidak mendapat diskon.
-
----
-
-## Cetak Struk
-
-Menampilkan:
-
-Nama Barang
-
-Harga
-
-Jumlah
-
-Subtotal
-
-Diskon
-
-Pajak
-
-Grand Total
-
-Bayar
-
-Kembalian
-
----
-
-## Laporan
-
-Menampilkan seluruh transaksi.
-
-Menampilkan total pendapatan.
-
----
-
-# Penggunaan Materi
-
-| Materi | Digunakan Pada |
-|---------|----------------|
-| Scanner | Input user |
-| Variabel | Seluruh program |
-| If Else | Login dan Diskon |
-| Else If | Validasi kondisi |
-| Switch Case | Menu Utama |
-| For | Menampilkan Barang |
-| While | Validasi input |
-| Do While | Mengulang Menu |
-| Array | Menyimpan Barang |
-| Method | Seluruh proses |
-| OOP | Seluruh Class |
-| Encapsulation | Class Barang |
+# Penggunaan Materi PBO
+
+| Materi PBO | Implementasi dalam Program |
+| :--- | :--- |
+| **Swing Components** | JFrame, JPanel, JButton, JTable, JTextField, JPasswordField, JScrollPane, JSeparator |
+| **Layout Manager** | CardLayout, GridBagLayout, BorderLayout, GridLayout, FlowLayout |
+| **Event Listener** | MouseAdapter, KeyAdapter (Enter/Escape key binding), ActionListener |
+| **Encapsulation** | Getter/Setter privat pada class `Barang`, `Transaksi`, dan `ItemTransaksi` |
+| **Inheritance** | Panel-panel halaman meng-extend `JPanel`, `MainFrame` meng-extend `JFrame` |
+| **Array** | Penyimpanan dinamis untuk daftar barang & transaksi kasir |
+| **OOP Concept** | Logika bisnis yang bersih terpisah dari rendering view Swing |
