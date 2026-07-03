@@ -18,13 +18,15 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    implementation("org.kordamp.ikonli:ikonli-swing:12.3.1")
+    implementation("org.kordamp.ikonli:ikonli-fontawesome5-pack:12.3.1")
 }
 
 tasks.test {
     useJUnitPlatform()
 }
 
-// Konfigurasi agar 'run' bisa menerima input dari stdin
 tasks.named<JavaExec>("run") {
     standardInput = System.`in`
 }
