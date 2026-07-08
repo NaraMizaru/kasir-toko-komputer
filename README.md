@@ -89,11 +89,64 @@ Proyek ini menggunakan struktur OOP bersih yang memisahkan logika bisnis dengan 
 
 # Cara Menjalankan Project
 
-Proyek ini dikonfigurasi menggunakan Gradle. Jalankan perintah berikut pada terminal di direktori utama proyek:
+Berikut adalah langkah-langkah untuk menjalankan aplikasi setelah Anda mengkloning repository ini.
 
-```bash
-./gradlew run
-```
+### 📋 Prasyarat (Prerequisites)
+Pastikan Anda sudah menginstal **Java Development Kit (JDK)** versi **17** atau **21** (rekomendasi LTS) pada sistem operasi Anda.
+* Untuk memeriksa versi Java yang terinstal, buka terminal/command prompt dan jalankan:
+  ```bash
+  java -version
+  ```
+
+---
+
+### 💻 Menjalankan Lewat Terminal / Command Line
+
+Pilih petunjuk di bawah ini sesuai dengan Sistem Operasi yang Anda gunakan:
+
+#### **Windows (Command Prompt / PowerShell)**
+1. Buka **Command Prompt (CMD)** atau **PowerShell**.
+2. Masuk ke direktori proyek hasil clone:
+   ```cmd
+   cd kasir-toko-komputer
+   ```
+3. Jalankan perintah Gradle wrapper berikut:
+   * Jika menggunakan **Command Prompt**:
+     ```cmd
+     gradlew.bat run
+     ```
+   * Jika menggunakan **PowerShell**:
+     ```powershell
+     .\gradlew run
+     ```
+
+#### **macOS / Linux (Terminal)**
+1. Buka **Terminal**.
+2. Masuk ke direktori proyek hasil clone:
+   ```bash
+   cd kasir-toko-komputer
+   ```
+3. Berikan izin eksekusi pada script `gradlew` (jika belum ada):
+   ```bash
+   chmod +x gradlew
+   ```
+4. Jalankan aplikasi menggunakan perintah:
+   ```bash
+   ./gradlew run
+   ```
+
+---
+
+### ☕ Menjalankan Lewat IntelliJ IDEA (Rekomendasi IDE)
+
+Untuk mempermudah pengembangan atau menjalankan program secara visual:
+1. Buka **IntelliJ IDEA**.
+2. Pilih **Open** lalu arahkan ke direktori proyek (`kasir-toko-komputer`).
+3. Pilih file `build.gradle.kts` dan klik **Open as Project**.
+4. Tunggu hingga Gradle selesai melakukan sinkronisasi (*syncing dependencies*).
+5. Cari file main class di:
+   `src/main/java/com/m1zaru/kasir_toko_komputer/Main.java`
+6. Klik tombol **Run** (segitiga hijau) di samping baris `public static void main` untuk menjalankan aplikasi.
 
 ---
 
